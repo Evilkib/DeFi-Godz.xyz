@@ -363,9 +363,5 @@ function AppContent() {
 }
 
 export default function App() {
-  return (
-    <WalletProviders>
-      <AppContent />
-    </WalletProviders>
-  );
+  return <AppContent />;
 }
