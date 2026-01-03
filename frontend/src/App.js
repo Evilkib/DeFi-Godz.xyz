@@ -9,32 +9,44 @@ import { useWallet as useSolanaWallet } from '@solana/wallet-adapter-react';
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { 
   Globe, Twitter, Send, MessageCircle, Instagram,
-  Rocket, Shield, Gamepad2, Coins, ChevronRight, 
-  Sparkles, Swords, Crown, Zap
+  Music, MusicOff, Copy, Check
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+
+// Presale wallet address
+const PRESALE_WALLET = '0x358c27f72febf8db552e43e9ccd000fae703151b';
+const AIRDROP_DATE = new Date('2026-01-13T00:00:00Z');
 
 function AppContent() {
   const { t, i18n } = useTranslation();
   const [nfts, setNfts] = useState([]);
   const [projectInfo, setProjectInfo] = useState(null);
   const [roadmap, setRoadmap] = useState([]);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({});
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetchData();
+    const timer = setInterval(() => {
+      calculateTimeLeft();
+    }, 1000);
+    return () => clearInterval(timer);
   }, []);
+
+  const calculateTimeLeft = () => {
+    const difference = AIRDROP_DATE - new Date();
+    if (difference > 0) {
+      setTimeLeft({
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / 1000 / 60) % 60),
+        seconds: Math.floor((difference / 1000) % 60)
+      });
+    }
+  };
 
   const fetchData = async () => {
     try {
@@ -55,39 +67,40 @@ function AppContent() {
     i18n.changeLanguage(i18n.language === 'en' ? 'ar' : 'en');
   };
 
-  const rarityColors = {
-    Legendary: 'from-yellow-400 to-orange-500',
-    Epic: 'from-purple-400 to-pink-500',
-    Rare: 'from-blue-400 to-cyan-500',
-    Uncommon: 'from-green-400 to-emerald-500',
-    Common: 'from-gray-400 to-slate-500'
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(PRESALE_WALLET);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="app-container" data-testid="defi-gods-app">
+    <div className="forsaken-world" data-testid="defi-gods-app">
+      <div className="stars"></div>
+      <div className="twinkling"></div>
+      
       {/* Navigation */}
-      <nav className={`nav-bar ${scrolled ? 'scrolled' : ''}`} data-testid="main-navigation">
-        <div className="nav-content">
-          <div className="nav-logo" data-testid="app-logo">
-            <Crown className="logo-icon" />
-            <span>Defi-Gods</span>
+      <nav className="game-nav" data-testid="main-navigation">
+        <div className="nav-container">
+          <div className="game-logo" data-testid="app-logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffd700' d='M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z'/%3E%3C/svg%3E" alt="DG" />
+            <span>DEFI-GODZ</span>
           </div>
           
           <div className="nav-links">
-            <a href="#home" data-testid="nav-home">{t('nav.home')}</a>
-            <a href="#about" data-testid="nav-about">{t('nav.about')}</a>
-            <a href="#nfts" data-testid="nav-nfts">{t('nav.nfts')}</a>
-            <a href="#roadmap" data-testid="nav-roadmap">{t('nav.roadmap')}</a>
+            <a href="#home">HOME</a>
+            <a href="#presale">PRESALE</a>
+            <a href="#nfts">NFT PACK</a>
+            <a href="#features">FEATURES</a>
+            <a href="#roadmap">ROADMAP</a>
           </div>
 
           <div className="nav-actions">
-            <button 
-              onClick={toggleLanguage} 
-              className="lang-toggle"
-              data-testid="language-toggle"
-            >
+            <button onClick={toggleLanguage} className="icon-btn" data-testid="language-toggle">
               <Globe size={20} />
               <span>{i18n.language.toUpperCase()}</span>
+            </button>
+            <button onClick={() => setMusicPlaying(!musicPlaying)} className="icon-btn">
+              {musicPlaying ? <Music size={20} /> : <MusicOff size={20} />}
             </button>
             <div data-testid="evm-wallet-connect">
               <ConnectButton />
@@ -97,337 +110,261 @@ function AppContent() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="hero-section" data-testid="hero-section">
-        <div className="cosmic-bg"></div>
-        <div className="particles"></div>
-        
-        <div className="hero-content">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="hero-text"
-          >
-            <h1 className="hero-title" data-testid="hero-title">
-              <span className="gradient-text">{t('hero.title')}</span>
-            </h1>
-            <p className="hero-subtitle" data-testid="hero-subtitle">
-              {t('hero.subtitle')}
-            </p>
-            <p className="hero-description">
-              {t('hero.description')}
-            </p>
+      <section id="home" className="hero-game" data-testid="hero-section">
+        <div className="hero-overlay"></div>
+        <div className="hero-container">
+          <div className="hero-content-game">
+            <div className="game-title-wrapper">
+              <h1 className="game-title" data-testid="hero-title">
+                <span className="title-glow">DEFI-GODZ</span>
+              </h1>
+              <div className="subtitle-line"></div>
+              <p className="game-subtitle" data-testid="hero-subtitle">PERFECT UNIVERSE</p>
+            </div>
             
-            {projectInfo && (
-              <div className="hero-chains" data-testid="supported-chains">
-                <span>{t('hero.launchedOn')}</span>
-                <div className="chain-badges">
-                  {projectInfo.chains.map(chain => (
-                    <span key={chain} className="chain-badge">{chain}</span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <p className="hero-tagline">
+              The Ultimate DeFi & Web3 MMORPG • Play-to-Own • Staking up to 1000% APY
+            </p>
 
-            <div className="hero-actions">
+            <div className="chain-display" data-testid="supported-chains">
+              <div className="chain-item">BASE</div>
+              <div className="chain-divider">•</div>
+              <div className="chain-item">ZORA</div>
+              <div className="chain-divider">•</div>
+              <div className="chain-item">SOLANA</div>
+            </div>
+
+            <div className="hero-cta">
               <div data-testid="solana-wallet-connect">
-                <WalletMultiButton className="btn-primary" />
+                <WalletMultiButton />
               </div>
-              <a 
-                href={projectInfo?.dex_links?.dexscreener} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn-secondary"
-                data-testid="buy-token-button"
-              >
-                <Zap size={20} />
-                {t('hero.buyToken')}
-              </a>
+              <a href="#presale" className="btn-game-primary">JOIN PRESALE</a>
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* About & Features Section */}
-      <section id="about" className="about-section" data-testid="about-section">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="section-title" data-testid="about-title">{t('about.title')}</h2>
-            <p className="section-description">{t('about.description')}</p>
-          </motion.div>
-
-          <div className="features-grid">
-            <FeatureCard
-              icon={<Shield />}
-              title={t('features.aiVaults')}
-              description={t('features.aiVaultsDesc')}
-              dataTestId="feature-ai-vaults"
-            />
-            <FeatureCard
-              icon={<Gamepad2 />}
-              title={t('features.mmorpg')}
-              description={t('features.mmorpgDesc')}
-              dataTestId="feature-mmorpg"
-            />
-            <FeatureCard
-              icon={<Sparkles />}
-              title={t('features.nftEcosystem')}
-              description={t('features.nftEcosystemDesc')}
-              dataTestId="feature-nft-ecosystem"
-            />
-            <FeatureCard
-              icon={<Coins />}
-              title={t('features.staking')}
-              description={t('features.stakingDesc')}
-              dataTestId="feature-staking"
-            />
           </div>
         </div>
       </section>
 
-      {/* NFT Collection Section */}
-      <section id="nfts" className="nfts-section" data-testid="nfts-section">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="section-header"
-          >
-            <h2 className="section-title" data-testid="nfts-title">
-              <Swords className="inline-icon" />
-              {t('nfts.title')}
-            </h2>
-            <p className="section-subtitle">{t('nfts.subtitle')}</p>
-          </motion.div>
+      {/* Presale Section */}
+      <section id="presale" className="presale-section" data-testid="presale-section">
+        <div className="section-bg"></div>
+        <div className="container-game">
+          <h2 className="section-title-game">
+            <span className="title-decoration">⚔</span>
+            PRESALE IS LIVE
+            <span className="title-decoration">⚔</span>
+          </h2>
+          
+          <div className="presale-grid">
+            <div className="presale-card">
+              <div className="countdown-timer" data-testid="countdown-timer">
+                <div className="countdown-label">AIRDROP IN</div>
+                <div className="countdown-display">
+                  <div className="time-unit">
+                    <span className="time-value">{timeLeft.days || 0}</span>
+                    <span className="time-label">DAYS</span>
+                  </div>
+                  <div className="time-separator">:</div>
+                  <div className="time-unit">
+                    <span className="time-value">{timeLeft.hours || 0}</span>
+                    <span className="time-label">HRS</span>
+                  </div>
+                  <div className="time-separator">:</div>
+                  <div className="time-unit">
+                    <span className="time-value">{timeLeft.minutes || 0}</span>
+                    <span className="time-label">MIN</span>
+                  </div>
+                  <div className="time-separator">:</div>
+                  <div className="time-unit">
+                    <span className="time-value">{timeLeft.seconds || 0}</span>
+                    <span className="time-label">SEC</span>
+                  </div>
+                </div>
+                <div className="airdrop-date">January 13, 2026</div>
+              </div>
+            </div>
 
-          <div className="nfts-grid">
-            {nfts.map((nft, index) => (
-              <motion.div
-                key={nft.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="nft-card"
-                data-testid={`nft-card-${nft.id}`}
-              >
-                <div className="nft-image-container">
-                  <img 
-                    src={nft.image_url} 
-                    alt={nft.name}
-                    className="nft-image"
-                    data-testid={`nft-image-${nft.id}`}
-                  />
-                  <div className={`nft-rarity ${nft.rarity.toLowerCase()}`}>
-                    {nft.rarity}
+            <div className="presale-info-card">
+              <h3>PRESALE DETAILS</h3>
+              <div className="presale-details">
+                <div className="detail-row">
+                  <span className="detail-label">Rate:</span>
+                  <span className="detail-value">1 USDC = 3,000,000 $DG</span>
+                </div>
+                <div className="detail-row highlight">
+                  <span className="detail-label">Bonus:</span>
+                  <span className="detail-value bonus-glow">40x BONUS!</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">Min:</span>
+                  <span className="detail-value">$10 USDC</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">Max:</span>
+                  <span className="detail-value">UNLIMITED</span>
+                </div>
+              </div>
+              
+              <div className="wallet-address-box">
+                <div className="wallet-label">PRESALE WALLET (USDC):</div>
+                <div className="wallet-address" data-testid="presale-wallet">
+                  <code>{PRESALE_WALLET}</code>
+                  <button onClick={copyToClipboard} className="copy-btn">
+                    {copied ? <Check size={16} /> : <Copy size={16} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="features-game" data-testid="features-section">
+        <div className="container-game">
+          <h2 className="section-title-game">EPIC FEATURES</h2>
+          
+          <div className="features-game-grid">
+            <div className="feature-game-card">
+              <div className="feature-icon-game">🛡️</div>
+              <h3>AI-Optimized Vaults</h3>
+              <p>150-1000% APY with auto-compounding, zero IL protection, real-time rebalancing across 50+ protocols</p>
+            </div>
+            
+            <div className="feature-game-card">
+              <div className="feature-icon-game">⚔️</div>
+              <h3>Play-to-Own MMORPG</h3>
+              <p>True on-chain economy, guild raids, open-world PvP, global level progression, tradable NFT items</p>
+            </div>
+            
+            <div className="feature-game-card">
+              <div className="feature-icon-game">🎮</div>
+              <h3>AR/VR & Multi-Universe</h3>
+              <p>Cross-reality immersion, interconnected worlds, epic scale gameplay, collect and earn across universes</p>
+            </div>
+            
+            <div className="feature-game-card">
+              <div className="feature-icon-game">💎</div>
+              <h3>NFT Ecosystem</h3>
+              <p>Beginner Pack drop (characters, weapons, skins, pets, armor), tradable and usable in-game</p>
+            </div>
+            
+            <div className="feature-game-card">
+              <div className="feature-icon-game">💰</div>
+              <h3>Staking & Yields</h3>
+              <p>150% single DG staking, 300% liquidity mining, 500-1000% guild boosts, unlock exclusive NFTs</p>
+            </div>
+            
+            <div className="feature-game-card">
+              <div className="feature-icon-game">🔒</div>
+              <h3>Security & Trust</h3>
+              <p>Certik & PeckShield audited, $50M+ coverage, zk-SNARK privacy, Gnosis multisig, ownership renounced</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NFT Collection */}
+      <section id="nfts" className="nfts-game" data-testid="nfts-section">
+        <div className="container-game">
+          <h2 className="section-title-game">
+            <span className="title-decoration">⚡</span>
+            LEGENDARY NFT PACK
+            <span className="title-decoration">⚡</span>
+          </h2>
+          <p className="section-subtitle-game">20 Perfect World Heroes • $20-$80 USDC</p>
+          
+          <div className="nfts-game-grid">
+            {nfts.slice(0, 8).map((nft) => (
+              <div key={nft.id} className="nft-game-card" data-testid={`nft-card-${nft.id}`}>
+                <div className="nft-image-wrapper">
+                  <img src={nft.image_url} alt={nft.name} className="nft-game-image" />
+                  <div className={`rarity-badge ${nft.rarity.toLowerCase()}`}>{nft.rarity}</div>
+                </div>
+                <div className="nft-game-info">
+                  <h3 className="nft-game-name">{nft.name}</h3>
+                  <p className="nft-game-class">{nft.class_type}</p>
+                  <div className="nft-stats-mini">
+                    <span>STR: {nft.attributes.strength}</span>
+                    <span>DEF: {nft.attributes.defense}</span>
+                    <span>SPD: {nft.attributes.speed}</span>
+                  </div>
+                  <div className="nft-game-footer">
+                    <div className="nft-game-price">${nft.price_usdc} USDC</div>
+                    <button className="btn-nft-buy">BUY</button>
                   </div>
                 </div>
-                
-                <div className="nft-content">
-                  <h3 className="nft-name" data-testid={`nft-name-${nft.id}`}>{nft.name}</h3>
-                  <p className="nft-class">{nft.class_type}</p>
-                  <p className="nft-description">{nft.description}</p>
-                  
-                  <div className="nft-stats">
-                    <div className="stat">
-                      <span>STR</span>
-                      <div className="stat-bar">
-                        <div className="stat-fill" style={{width: `${nft.attributes.strength}%`}}></div>
-                      </div>
-                    </div>
-                    <div className="stat">
-                      <span>DEF</span>
-                      <div className="stat-bar">
-                        <div className="stat-fill" style={{width: `${nft.attributes.defense}%`}}></div>
-                      </div>
-                    </div>
-                    <div className="stat">
-                      <span>SPD</span>
-                      <div className="stat-bar">
-                        <div className="stat-fill" style={{width: `${nft.attributes.speed}%`}}></div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="nft-footer">
-                    <div className="nft-price" data-testid={`nft-price-${nft.id}`}>
-                      <span className="price-label">{t('nfts.priceLabel')}</span>
-                      <span className="price-value">${nft.price_usdc} USDC</span>
-                    </div>
-                    <button className="nft-buy-btn" data-testid={`nft-buy-${nft.id}`}>
-                      {t('nfts.buyNow')}
-                      <ChevronRight size={16} />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
+              </div>
             ))}
           </div>
+          
+          <div className="view-all-container">
+            <button className="btn-view-all">VIEW ALL 20 NFTS →</button>
+          </div>
         </div>
       </section>
 
-      {/* Roadmap Section */}
-      <section id="roadmap" className="roadmap-section" data-testid="roadmap-section">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="section-title" data-testid="roadmap-title">
-              <Rocket className="inline-icon" />
-              {t('roadmap.title')}
-            </h2>
-            <p className="section-subtitle">{t('roadmap.subtitle')}</p>
-          </motion.div>
-
-          <div className="roadmap-timeline">
-            {roadmap.map((phase, index) => (
-              <motion.div
-                key={`${phase.quarter}-${phase.year}`}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="roadmap-item"
-                data-testid={`roadmap-${phase.quarter}-${phase.year}`}
-              >
-                <div className="roadmap-marker"></div>
-                <div className="roadmap-content">
-                  <h3 className="roadmap-period">{phase.quarter} {phase.year}</h3>
-                  <ul className="roadmap-list">
-                    {phase.items.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
+      {/* Roadmap */}
+      <section id="roadmap" className="roadmap-game" data-testid="roadmap-section">
+        <div className="container-game">
+          <h2 className="section-title-game">ROADMAP • VISION 2026-2027</h2>
+          
+          <div className="roadmap-game-grid">
+            {roadmap.map((phase) => (
+              <div key={`${phase.quarter}-${phase.year}`} className="roadmap-game-card">
+                <div className="roadmap-period">{phase.quarter} {phase.year}</div>
+                <ul className="roadmap-items">
+                  {phase.items.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Tokenomics Section */}
-      <section id="tokenomics" className="tokenomics-section" data-testid="tokenomics-section">
-        <div className="container">
-          <h2 className="section-title" data-testid="tokenomics-title">{t('tokenomics.title')}</h2>
-          
-          <div className="tokenomics-grid">
-            <div className="tokenomics-card">
-              <div className="tokenomics-label">{t('tokenomics.symbol')}</div>
-              <div className="tokenomics-value" data-testid="token-symbol">DG</div>
-            </div>
-            <div className="tokenomics-card">
-              <div className="tokenomics-label">{t('tokenomics.presaleRate')}</div>
-              <div className="tokenomics-value" data-testid="presale-rate">1 USDC = 3M DG</div>
-            </div>
-            <div className="tokenomics-card">
-              <div className="tokenomics-label">{t('tokenomics.minContribution')}</div>
-              <div className="tokenomics-value" data-testid="min-contribution">$10 USDC</div>
-            </div>
-            <div className="tokenomics-card">
-              <div className="tokenomics-label">{t('tokenomics.airdropDate')}</div>
-              <div className="tokenomics-value" data-testid="airdrop-date">Jan 13, 2026</div>
-            </div>
-          </div>
-          
-          <div className="fair-launch" data-testid="fair-launch-banner">
-            {t('tokenomics.fairLaunch')}
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="footer" data-testid="footer">
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <div className="footer-logo">
-                <Crown size={32} />
-                <span>Defi-Gods</span>
-              </div>
+      <footer className="footer-game" data-testid="footer">
+        <div className="container-game">
+          <div className="footer-content">
+            <div className="footer-brand-game">
+              <h3>DEFI-GODZ</h3>
               <p>Perfect Universe</p>
-              <p className="footer-built">
-                {t('footer.builtOn')} <strong>Base • Zora • Solana</strong>
-              </p>
             </div>
-
+            
             <div className="footer-team">
-              <h4>{t('footer.founder')}</h4>
-              <p className="team-name" data-testid="founder-name">Akib Shaikh</p>
-              <h4 className="mt-4">{t('footer.coFounder')}</h4>
-              <p className="team-name" data-testid="cofounder-name">Afzal Shaikh</p>
+              <h4>TEAM</h4>
+              <p><strong>Founder:</strong> Akib Shaikh</p>
+              <p><strong>Co-Founder:</strong> Afzal Shaikh</p>
             </div>
-
+            
             {projectInfo && (
-              <div className="footer-social">
-                <h4>{t('footer.joinCommunity')}</h4>
-                <div className="social-links">
-                  <a 
-                    href={projectInfo.social_links.twitter} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    data-testid="social-twitter"
-                  >
+              <div className="footer-social-game">
+                <h4>COMMUNITY</h4>
+                <div className="social-game-links">
+                  <a href={projectInfo.social_links.twitter} target="_blank" rel="noopener noreferrer">
                     <Twitter size={20} />
                   </a>
-                  <a 
-                    href={projectInfo.social_links.telegram} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    data-testid="social-telegram"
-                  >
+                  <a href={projectInfo.social_links.telegram} target="_blank" rel="noopener noreferrer">
                     <Send size={20} />
                   </a>
-                  <a 
-                    href={projectInfo.social_links.discord} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    data-testid="social-discord"
-                  >
+                  <a href={projectInfo.social_links.discord} target="_blank" rel="noopener noreferrer">
                     <MessageCircle size={20} />
                   </a>
-                  <a 
-                    href={projectInfo.social_links.instagram} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    data-testid="social-instagram"
-                  >
+                  <a href={projectInfo.social_links.instagram} target="_blank" rel="noopener noreferrer">
                     <Instagram size={20} />
                   </a>
                 </div>
               </div>
             )}
           </div>
-
-          <div className="footer-bottom">
-            <p>© 2026 Defi-Gods. {t('footer.rights')}</p>
+          
+          <div className="footer-bottom-game">
+            <p>© 2026 Defi-Godz • All Rights Reserved • Built on Base, Zora & Solana</p>
           </div>
         </div>
       </footer>
     </div>
-  );
-}
-
-function FeatureCard({ icon, title, description, dataTestId }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="feature-card"
-      data-testid={dataTestId}
-    >
-      <div className="feature-icon">{icon}</div>
-      <h3 className="feature-title">{title}</h3>
-      <p className="feature-description">{description}</p>
-    </motion.div>
   );
 }
 
