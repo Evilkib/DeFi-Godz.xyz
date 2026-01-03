@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { 
   Globe, Twitter, Send, MessageCircle, Instagram,
-  Music, MusicOff, Copy, Check
+  Volume2, VolumeX, Copy, Check
 } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
