@@ -96,7 +96,7 @@ function AppContent() {
               <span>{i18n.language.toUpperCase()}</span>
             </button>
             <button onClick={() => setMusicPlaying(!musicPlaying)} className="icon-btn">
-              {musicPlaying ? <Music size={20} /> : <MusicOff size={20} />}
+              {musicPlaying ? <Volume2 size={20} /> : <VolumeX size={20} />}
             </button>
             <button className="btn-game-primary" style={{padding: '0.6rem 1.5rem', fontSize: '0.95rem'}}>
               CONNECT WALLET
