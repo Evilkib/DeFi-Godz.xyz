@@ -135,10 +135,8 @@ function AppContent() {
             </div>
 
             <div className="hero-cta">
-              <div data-testid="solana-wallet-connect">
-                <WalletMultiButton />
-              </div>
               <a href="#presale" className="btn-game-primary">JOIN PRESALE</a>
+              <a href={projectInfo?.dex_links?.dexscreener} target="_blank" rel="noopener noreferrer" className="btn-game-primary">BUY $DG</a>
             </div>
           </div>
         </div>
