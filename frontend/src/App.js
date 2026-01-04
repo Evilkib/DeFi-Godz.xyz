@@ -444,5 +444,9 @@ function AppContent() {
 }
 
 export default function App() {
-  return <AppContent />;
+  return (
+    <WalletProviders>
+      <AppContent />
+    </WalletProviders>
+  );
 }
