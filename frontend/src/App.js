@@ -94,6 +94,17 @@ function AppContent() {
     setSelectedNFT(null);
   };
 
+  const toggleMusic = () => {
+    if (audioRef.current) {
+      if (musicPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play().catch(e => console.log('Audio play failed:', e));
+      }
+      setMusicPlaying(!musicPlaying);
+    }
+  };
+
   return (
     <div className="forsaken-world" data-testid="defi-gods-app">
       <div className="stars"></div>
