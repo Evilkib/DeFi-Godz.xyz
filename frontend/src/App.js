@@ -122,12 +122,9 @@ function AppContent() {
             <button onClick={() => setMusicPlaying(!musicPlaying)} className="icon-btn">
               {musicPlaying ? <Volume2 size={20} /> : <VolumeX size={20} />}
             </button>
-            <a href={ZORA_LINK} target="_blank" rel="noopener noreferrer" className="btn-game-primary" style={{padding: '0.7rem 1.5rem', fontSize: '0.9rem'}}>
-              BUY ON ZORA
-            </a>
-            <a href={BASE_LINK} target="_blank" rel="noopener noreferrer" className="btn-game-primary" style={{padding: '0.7rem 1.5rem', fontSize: '0.9rem'}}>
-              BUY ON BASE
-            </a>
+            <button className="btn-game-primary" style={{padding: '0.7rem 1.5rem', fontSize: '0.95rem'}}>
+              CONNECT WALLET
+            </button>
           </div>
         </div>
       </nav>
