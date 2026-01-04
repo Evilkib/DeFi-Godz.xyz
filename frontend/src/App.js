@@ -71,6 +71,17 @@ function AppContent() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleNFTBuy = (nft) => {
+    setSelectedNFT(nft);
+    setShowPaymentModal(true);
+    navigator.clipboard.writeText(PRESALE_WALLET);
+  };
+
+  const closePaymentModal = () => {
+    setShowPaymentModal(false);
+    setSelectedNFT(null);
+  };
+
   return (
     <div className="forsaken-world" data-testid="defi-gods-app">
       <div className="stars"></div>
