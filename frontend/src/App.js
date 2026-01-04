@@ -31,6 +31,7 @@ function AppContent() {
   const [copied, setCopied] = useState(false);
   const [selectedNFT, setSelectedNFT] = useState(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const audioRef = React.useRef(null);
 
   useEffect(() => {
     fetchData();
