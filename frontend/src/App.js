@@ -20,6 +20,10 @@ const PRESALE_WALLET = '0x358c27f72febf8db552e43e9ccd000fae703151b';
 const NFT_WALLET = '0x2f24eBc3EF44c54B20d0b587C8EBcE2411359358';
 const AIRDROP_DATE = new Date('2026-01-13T00:00:00Z');
 
+// Trading Links
+const ZORA_LINK = 'https://zora.co/coin/base:0xfb1ea6fb1df94fe22f85fa991bc555e6a509f1a4';
+const BASE_LINK = 'https://base.app/coin/base-mainnet/0xfb1ea6fb1df94fe22f85fa991bc555e6a509f1a4/2026-01-04-01';
+
 function AppContent() {
   const { t, i18n } = useTranslation();
   const [nfts, setNfts] = useState([]);
