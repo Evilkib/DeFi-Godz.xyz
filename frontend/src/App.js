@@ -73,6 +73,12 @@ function AppContent() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const copyNFTWallet = () => {
+    navigator.clipboard.writeText(NFT_WALLET);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   const handleNFTBuy = (nft) => {
     setSelectedNFT(nft);
     setShowPaymentModal(true);
