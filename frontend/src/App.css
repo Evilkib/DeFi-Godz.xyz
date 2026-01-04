@@ -161,7 +161,7 @@ body {
   box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
 }
 
-/* Hero Section - EPIC FULL SCREEN */
+/* Hero Section - EPIC FULL SCREEN WITH LANDSCAPE */
 .hero-game {
   position: relative;
   min-height: 100vh;
@@ -169,8 +169,8 @@ body {
   align-items: center;
   justify-content: center;
   background: 
-    linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.8) 100%),
-    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><radialGradient id="g1" cx="50%" cy="50%"><stop offset="0%" stop-color="%2300d9ff" stop-opacity="0.2"/><stop offset="50%" stop-color="%238a2be2" stop-opacity="0.1"/><stop offset="100%" stop-color="%23000" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(%23g1)"/></svg>') center/cover;
+    linear-gradient(180deg, rgba(0,0,20,0.7) 0%, rgba(0,0,0,0.9) 100%),
+    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80') center/cover fixed;
   padding: 0;
   overflow: hidden;
 }
