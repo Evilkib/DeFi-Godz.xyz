@@ -153,7 +153,7 @@ function AppContent() {
             <button onClick={toggleMusic} className="icon-btn" data-testid="music-toggle">
               {musicPlaying ? <Volume2 size={20} /> : <VolumeX size={20} />}
             </button>
-            <button className="btn-game-primary" style={{padding: '0.7rem 1.5rem', fontSize: '0.95rem'}}>
+            <button onClick={connectWallet} className="btn-game-primary" style={{padding: '0.7rem 1.5rem', fontSize: '0.95rem'}} data-testid="connect-wallet">
               CONNECT WALLET
             </button>
           </div>
