@@ -417,10 +417,10 @@ function AppContent() {
             </div>
 
             <div className="modal-wallet-box">
-              <div className="modal-wallet-label">PAYMENT WALLET ADDRESS</div>
+              <div className="modal-wallet-label">NFT PAYMENT WALLET ADDRESS</div>
               <div className="modal-wallet-address">
-                <code>{PRESALE_WALLET}</code>
-                <button onClick={copyToClipboard} className="modal-copy-btn">
+                <code>{NFT_WALLET}</code>
+                <button onClick={copyNFTWallet} className="modal-copy-btn">
                   {copied ? <Check size={20} /> : <Copy size={20} />}
                 </button>
               </div>
