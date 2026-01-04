@@ -276,11 +276,12 @@ function AppContent() {
                 </div>
                 <div className="nft-game-info">
                   <h3 className="nft-game-name">{nft.name}</h3>
-                  <p className="nft-game-class">{nft.class_type}</p>
+                  <p className="nft-game-class">{nft.race} • {nft.class_type}</p>
+                  <p className="nft-game-specialty">{nft.specialty}</p>
                   <div className="nft-stats-mini">
-                    <span>STR: {nft.attributes.strength}</span>
-                    <span>DEF: {nft.attributes.defense}</span>
-                    <span>SPD: {nft.attributes.speed}</span>
+                    {Object.entries(nft.attributes).map(([key, value]) => (
+                      <span key={key}>{key.substring(0, 3).toUpperCase()}: {value}</span>
+                    ))}
                   </div>
                   <div className="nft-game-footer">
                     <div className="nft-game-price">${nft.price_usdc} USDC</div>
