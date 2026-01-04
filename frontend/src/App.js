@@ -94,6 +94,20 @@ function AppContent() {
     setSelectedNFT(null);
   };
 
+  const connectWallet = async () => {
+    if (typeof window.ethereum !== 'undefined') {
+      try {
+        await window.ethereum.request({ method: 'eth_requestAccounts' });
+        alert('Wallet connected successfully!');
+      } catch (error) {
+        alert('Please install MetaMask wallet');
+      }
+    } else {
+      alert('Please install MetaMask wallet extension');
+      window.open('https://metamask.io/download/', '_blank');
+    }
+  };
+
   const toggleMusic = () => {
     if (audioRef.current) {
       if (musicPlaying) {
