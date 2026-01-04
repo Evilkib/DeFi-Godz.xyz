@@ -121,9 +121,9 @@ function AppContent() {
             <button onClick={() => setMusicPlaying(!musicPlaying)} className="icon-btn">
               {musicPlaying ? <Volume2 size={20} /> : <VolumeX size={20} />}
             </button>
-            <button className="btn-game-primary" style={{padding: '0.6rem 1.5rem', fontSize: '0.95rem'}}>
-              CONNECT WALLET
-            </button>
+            <div data-testid="evm-wallet-connect" className="wallet-btn-wrapper">
+              <ConnectButton />
+            </div>
           </div>
         </div>
       </nav>
