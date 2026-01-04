@@ -153,16 +153,12 @@ function AppContent() {
               <div className="chain-item">BASE</div>
               <div className="chain-divider">•</div>
               <div className="chain-item">ZORA</div>
-              <div className="chain-divider">•</div>
-              <div className="chain-item">SOLANA</div>
             </div>
 
             <div className="hero-cta">
               <a href="#presale" className="btn-game-primary">JOIN PRESALE</a>
-              <a href={projectInfo?.dex_links?.dexscreener} target="_blank" rel="noopener noreferrer" className="btn-game-primary">BUY $DG</a>
-              <div data-testid="solana-wallet-connect" className="wallet-btn-wrapper">
-                <WalletMultiButton />
-              </div>
+              <a href={ZORA_LINK} target="_blank" rel="noopener noreferrer" className="btn-game-primary">BUY ON ZORA</a>
+              <a href={BASE_LINK} target="_blank" rel="noopener noreferrer" className="btn-game-primary">BUY ON BASE</a>
             </div>
           </div>
         </div>
