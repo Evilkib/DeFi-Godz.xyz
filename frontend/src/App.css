@@ -356,29 +356,29 @@ body {
 
 .presale-section {
   background: 
-    linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,20,40,0.9) 100%),
-    radial-gradient(ellipse at top, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+    linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,10,30,0.9) 100%),
+    url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') center/cover fixed;
   border-top: 1px solid rgba(0, 217, 255, 0.3);
   border-bottom: 1px solid rgba(0, 217, 255, 0.3);
 }
 
 .features-game {
   background: 
-    linear-gradient(180deg, rgba(0,20,40,0.9) 0%, rgba(0,0,0,0.9) 100%),
-    radial-gradient(ellipse at bottom, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+    linear-gradient(180deg, rgba(0,10,30,0.9) 0%, rgba(0,0,20,0.9) 100%),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80') center/cover fixed;
 }
 
 .nfts-game {
   background: 
-    linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,20,40,0.9) 100%),
-    radial-gradient(ellipse at center, rgba(0, 217, 255, 0.15) 0%, transparent 60%);
+    linear-gradient(180deg, rgba(0,0,20,0.9) 0%, rgba(0,10,30,0.9) 100%),
+    url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') center/cover fixed;
   border-top: 1px solid rgba(0, 217, 255, 0.3);
 }
 
 .roadmap-game {
   background: 
-    linear-gradient(180deg, rgba(0,20,40,0.9) 0%, rgba(0,0,0,0.95) 100%),
-    radial-gradient(ellipse at top, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+    linear-gradient(180deg, rgba(0,10,30,0.9) 0%, rgba(0,0,0,0.95) 100%),
+    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80') center/cover fixed;
   border-top: 1px solid rgba(0, 217, 255, 0.3);
 }
 
