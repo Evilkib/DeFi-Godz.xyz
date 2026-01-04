@@ -107,6 +107,11 @@ function AppContent() {
 
   return (
     <div className="forsaken-world" data-testid="defi-gods-app">
+      {/* Background Music */}
+      <audio ref={audioRef} loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-epic.mp3" type="audio/mpeg" />
+      </audio>
+
       <div className="stars"></div>
       <div className="twinkling"></div>
       
