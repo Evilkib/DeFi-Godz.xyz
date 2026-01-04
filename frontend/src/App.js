@@ -23,6 +23,8 @@ function AppContent() {
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [timeLeft, setTimeLeft] = useState({});
   const [copied, setCopied] = useState(false);
+  const [selectedNFT, setSelectedNFT] = useState(null);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   useEffect(() => {
     fetchData();
