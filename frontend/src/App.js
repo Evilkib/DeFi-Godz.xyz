@@ -74,7 +74,6 @@ function AppContent() {
   const handleNFTBuy = (nft) => {
     setSelectedNFT(nft);
     setShowPaymentModal(true);
-    navigator.clipboard.writeText(PRESALE_WALLET);
   };
 
   const closePaymentModal = () => {
