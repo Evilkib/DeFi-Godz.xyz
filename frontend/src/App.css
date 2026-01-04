@@ -16,7 +16,9 @@ body {
 .forsaken-world {
   position: relative;
   min-height: 100vh;
-  background: #000;
+  background: 
+    linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.8) 100%),
+    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=80') center/cover fixed;
 }
 
 /* Animated Background */
