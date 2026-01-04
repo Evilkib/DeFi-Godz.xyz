@@ -305,7 +305,7 @@ async def get_project_info():
         "name": "Defi-Gods",
         "tagline": "Perfect Universe",
         "token_symbol": "DG",
-        "chains": ["Base", "Zora", "Solana"],
+        "chains": ["Base", "Zora"],
         "social_links": {
             "twitter": "https://x.com/DeFiGodz",
             "telegram": "https://t.me/DeFiGodz",
@@ -315,7 +315,8 @@ async def get_project_info():
         "dex_links": {
             "dexscreener": "https://dexscreener.com/base/0xfb1ea6fb1df94fe22f85fa991bc555e6a509f1a4",
             "geckoterminal": "https://www.geckoterminal.com/base/pools/0xc67b8557d04738cc9306b72221d8fab3d8083303cf20868911bc8c5e61278578",
-            "zora": "https://zora.co/coin/base:0xfb1ea6fb1df94fe22f85fa991bc555e6a509f1a4"
+            "zora": "https://zora.co/coin/base:0xfb1ea6fb1df94fe22f85fa991bc555e6a509f1a4",
+            "base": "https://base.app/coin/base-mainnet/0xfb1ea6fb1df94fe22f85fa991bc555e6a509f1a4/2026-01-04-01"
         }
     }
 
