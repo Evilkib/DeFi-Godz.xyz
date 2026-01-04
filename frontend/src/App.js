@@ -378,6 +378,54 @@ function AppContent() {
           </div>
         </div>
       </footer>
+
+      {/* Payment Modal */}
+      {showPaymentModal && selectedNFT && (
+        <div className="payment-modal-overlay" onClick={closePaymentModal} data-testid="payment-modal">
+          <div className="payment-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={closePaymentModal}>×</button>
+            
+            <div className="modal-nft-header">
+              <img src={selectedNFT.image_url} alt={selectedNFT.name} className="modal-nft-image" />
+              <div className="modal-nft-info">
+                <h3>{selectedNFT.name}</h3>
+                <p className="modal-nft-class">{selectedNFT.race} • {selectedNFT.class_type}</p>
+                <p className="modal-nft-specialty">{selectedNFT.specialty}</p>
+              </div>
+            </div>
+
+            <div className="modal-price-section">
+              <div className="modal-price-label">PRICE</div>
+              <div className="modal-price-value">${selectedNFT.price_usdc} USDC</div>
+            </div>
+
+            <div className="modal-payment-instructions">
+              <h4>PAYMENT INSTRUCTIONS</h4>
+              <ol>
+                <li>Send <strong>${selectedNFT.price_usdc} USDC</strong> to the wallet address below</li>
+                <li>Wallet address has been copied to clipboard</li>
+                <li>Use Base, Zora, or Solana network</li>
+                <li>NFT will be airdropped on <strong>January 13, 2026</strong></li>
+              </ol>
+            </div>
+
+            <div className="modal-wallet-box">
+              <div className="modal-wallet-label">PAYMENT WALLET ADDRESS</div>
+              <div className="modal-wallet-address">
+                <code>{PRESALE_WALLET}</code>
+                <button onClick={copyToClipboard} className="modal-copy-btn">
+                  {copied ? <Check size={20} /> : <Copy size={20} />}
+                </button>
+              </div>
+              {copied && <div className="copied-notification">✓ Address Copied!</div>}
+            </div>
+
+            <div className="modal-warning">
+              ⚠️ Make sure you're sending USDC on the correct network. NFTs will be delivered after presale ends.
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
