@@ -298,7 +298,13 @@ function AppContent() {
                   </div>
                   <div className="nft-game-footer">
                     <div className="nft-game-price">${nft.price_usdc} USDC</div>
-                    <button className="btn-nft-buy">BUY</button>
+                    <button 
+                      className="btn-nft-buy" 
+                      onClick={() => handleNFTBuy(nft)}
+                      data-testid={`nft-buy-${nft.id}`}
+                    >
+                      BUY
+                    </button>
                   </div>
                 </div>
               </div>
