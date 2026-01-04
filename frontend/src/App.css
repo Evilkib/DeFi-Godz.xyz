@@ -1277,6 +1277,17 @@ body {
   transform: translateY(-3px) !important;
 }
 
+/* Remove Emergent Watermark */
+div[class*="watermark"],
+div[class*="branding"],
+a[href*="emergent"],
+img[alt*="emergent"],
+footer > div > a[href*="emergent"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .nav-links {
