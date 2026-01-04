@@ -3,6 +3,9 @@ import './App.css';
 import './i18n';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import WalletProviders from './components/WalletProviders';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
+import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { 
   Globe, Twitter, Send, MessageCircle, Instagram,
   Volume2, VolumeX, Copy, Check
