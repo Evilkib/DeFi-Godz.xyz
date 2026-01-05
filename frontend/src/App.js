@@ -18,7 +18,7 @@ const NFT_WALLET = '0x2f24eBc3EF44c54B20d0b587C8EBcE2411359358';
 const AIRDROP_DATE = new Date('2026-01-13T00:00:00Z');
 
 // Trading Links - BASE ONLY
-const BASE_LINK = 'https://base.app/coin/base-mainnet/0xF95a71c618048d93a251452D70994cDa1B727b07';
+const BASE_LINK = 'https://base.app/coin/base-mainnet/0xf95a71c618048d93a251452d70994cda1b727b07';
 
 function AppContent() {
   const { t, i18n } = useTranslation();
